@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       CODWarden: Stop Fake Cash on Delivery Orders for WooCommerce
- * Plugin URI:        https://warden-site-lilac.vercel.app/plugins/codwarden/
+ * Plugin URI:        https://wardenplugins.com/plugins/codwarden/
  * Description:       Stops fake and repeat-refused cash on delivery orders: phone checks, order limits, duplicate guard and a refuser list.
  * Version:           1.0.0
  * Requires at least: 6.2
