@@ -91,7 +91,7 @@ class CODWarden_Admin {
 		);
 		add_menu_page( __( 'CODWarden', 'codwarden' ), __( 'CODWarden', 'codwarden' ), self::CAP, self::PAGE, array( __CLASS__, 'render' ), $icon, 57 );
 		add_submenu_page( self::PAGE, __( 'Overview', 'codwarden' ), __( 'Overview', 'codwarden' ), self::CAP, self::PAGE, array( __CLASS__, 'render' ) );
-		foreach ( array_intersect( array_keys( self::tabs() ), array( 'settings', 'phones', 'pro' ) ) as $tab ) {
+		foreach ( array_intersect( array_keys( self::tabs() ), array( 'settings', 'phones' ) ) as $tab ) {
 			$tabs = self::tabs();
 			add_submenu_page( self::PAGE, $tabs[ $tab ], $tabs[ $tab ], self::CAP, 'admin.php?page=' . self::PAGE . '&tab=' . $tab );
 		}
