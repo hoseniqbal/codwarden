@@ -1,0 +1,44 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "landingPage": "/wp-admin/admin.php?page=codwarden",
+ "preferredVersions": {
+  "php": "8.2",
+  "wp": "latest"
+ },
+ "login": true,
+ "steps": [
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "woocommerce"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "codwarden"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "setSiteOptions",
+   "options": {
+    "woocommerce_onboarding_profile": {
+     "skipped": true
+    },
+    "blogname": "Dhaka Fashion House"
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php\nrequire '/wordpress/wp-load.php';\nglobal $wpdb;\nupdate_option('woocommerce_cod_settings', array('enabled'=>'yes','title'=>'Cash on delivery','description'=>'Pay with cash when your parcel arrives.','instructions'=>'','enable_for_methods'=>array(),'enable_for_virtual'=>'yes'));\nupdate_option('woocommerce_default_country','BD:BD-13');\nupdate_option('woocommerce_currency','BDT');\nif (class_exists('CODWarden_Store')) { CODWarden_Store::install(); }\n$ev = $wpdb->prefix.'codwarden_events'; $ph = $wpdb->prefix.'codwarden_phones';\n$now = time();\n$masks = array('+8801712xxx678','+8801819xxx204','+8801915xxx551','+8801632xxx019','+8801556xxx873','+8801777xxx342','+8801309xxx966','+8801850xxx127');\n$reasons = array('bad_phone','limit_phone','duplicate','blocked_phone','limit_ip','new_over_total','bad_phone','duplicate','over_total','limit_phone');\n$rows = array();\n$offs = array(4,17,26,41,58,75,96,130,170,210,260,330,420,520,640,800,1000,1300,1700,2200,2900,3700,4600,5600,7000,8600);\nforeach ($offs as $i=>$m) {\n  $r = $reasons[$i % count($reasons)];\n  $mask = ($r==='bad_phone') ? '' : $masks[$i % count($masks)];\n  $rows[] = array($now - $m*60, 'stopped', $r, ($i%3===0)?'store_api':'classic', $mask);\n}\nfor ($d=0;$d<7;$d++){ $n = ($d===0)? 9 : 30+($d*7)%17; for($k=0;$k<$n;$k++){ $rows[]=array($now - $d*86400 - $k*1500 - 300, 'placed','', ($k%2)?'store_api':'classic', $masks[$k%8]); } }\nfor ($d=1;$d<7;$d++){ for($k=0;$k<6+$d;$k++){ $rows[]=array($now - $d*86400 - 7200 - $k*2600,'stopped',$reasons[($k+$d)%10],'classic',$masks[$k%8]); } }\nusort($rows, function($a,$b){return $a[0]-$b[0];});\nforeach ($rows as $r) {\n  $wpdb->insert($ev, array('created_at'=>gmdate('Y-m-d H:i:s',$r[0]),'event'=>$r[1],'reason'=>$r[2],'channel'=>$r[3],'phone_hash'=>hash('sha256',$r[4].'x'),'phone_masked'=>$r[4],'ip_hash'=>'','cart_hash'=>''));\n}\n$list = array(array('+8801712xxx678',3,1,0),array('+8801819xxx204',4,1,0),array('+8801632xxx019',0,1,1),array('+8801915xxx551',2,0,0),array('+8801556xxx873',1,0,0),array('+8801777xxx342',3,1,0),array('+8801850xxx127',1,0,0));\nforeach ($list as $j=>$p) {\n  $wpdb->replace($ph, array('phone_hash'=>hash('sha256',$p[0]),'phone_masked'=>$p[0],'strikes'=>$p[1],'blocked'=>$p[2],'manual'=>$p[3],'updated_at'=>gmdate('Y-m-d H:i:s',$now-($j+1)*86400*1.7)));\n}\n"
+  }
+ ]
+}
