@@ -653,3 +653,60 @@
 .codwarden .cw-add select { min-width: 240px; }
 .codwarden .cw-add input[type="text"] { min-width: 260px; }
 .codwarden .ow-logo svg circle { filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
+
+/* Pricing cards */
+.codwarden .ow-pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0 0 16px; }
+.codwarden .ow-plan {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 28px 26px;
+	border-radius: 16px;
+	background: #fff;
+	border: 1px solid var(--ow-line);
+	box-shadow: var(--ow-shadow);
+}
+.codwarden .ow-plan.is-featured {
+	border: 2px solid var(--ow-gold);
+	box-shadow: 0 12px 30px rgba(233, 180, 60, .25);
+	transform: translateY(-6px);
+}
+.codwarden .ow-plan-flag {
+	position: absolute;
+	top: -14px;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 4px 14px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #ffd978, var(--ow-gold));
+	color: #3d2800;
+	font-size: 14px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+.codwarden .ow-plan h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ow-ink); }
+.codwarden .ow-plan .ow-plan-for { margin: 4px 0 18px; color: var(--ow-muted); }
+.codwarden .ow-price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+.codwarden .ow-price strong { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--ow-ink); }
+.codwarden .ow-price span { color: var(--ow-muted); font-weight: 600; }
+.codwarden .ow-plan .ow-per { margin: 0 0 20px; color: var(--ow-pine); font-weight: 700; }
+.codwarden .ow-plan .ow-points { flex: 1 1 auto; margin-bottom: 22px; }
+.codwarden .ow-plan .button { width: 100%; }
+.codwarden .ow-guarantee { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0 28px; color: var(--ow-muted); font-weight: 600; }
+.codwarden .ow-guarantee::before {
+	content: "";
+	width: 22px;
+	height: 22px;
+	background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 4.5 6.8v8.4c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V6.8L16 2.5Z' fill='%2312704c'/%3E%3C/svg%3E");
+}
+
+.codwarden .ow-sale { margin-bottom: 28px; }
+.codwarden .cw-pro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.codwarden .cw-pro-card { padding: 16px 18px; border: 1px solid var(--ow-line); border-radius: 12px; background: var(--ow-soft); }
+.codwarden .cw-pro-card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: var(--ow-ink); }
+.codwarden .cw-pro-card p { margin: 0; font-size: 16px; color: var(--ow-text); }
+@media (max-width: 960px) {
+	.codwarden .ow-pricing { grid-template-columns: 1fr; }
+	.codwarden .ow-plan.is-featured { transform: none; }
+	.codwarden .cw-pro-grid { grid-template-columns: 1fr; }
+}

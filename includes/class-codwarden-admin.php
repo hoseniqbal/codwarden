@@ -655,47 +655,139 @@ class CODWarden_Admin {
 		exit;
 	}
 	/**
-	 * Pro page: what the add-on adds. Shows "Coming soon" until a store link is set.
+	 * Where to buy CODWarden Pro.
 	 *
-	 * @return void
+	 * @return string
 	 */
-	private static function render_pro() {
-		$points = array(
-			__( 'Confirmation email with a confirm or cancel page, no SMS service needed', 'codwarden' ),
-			__( 'Keep new orders On hold until the customer confirms', 'codwarden' ),
-			__( 'Auto-cancel orders with no answer, stock comes back', 'codwarden' ),
-			__( 'Mark confirmed after a call, or ask on WhatsApp in one click', 'codwarden' ),
-			__( '30 day report and CSV export for your courier', 'codwarden' ),
-			__( 'Alerts on Slack, Discord, Telegram or any webhook', 'codwarden' ),
-		);
+	public static function pro_url() {
 		/**
 		 * Where to buy CODWarden Pro. Empty shows "Coming soon".
 		 *
 		 * @param string $url URL.
 		 */
-		$buy = (string) apply_filters( 'codwarden_pro_url', '' );
+		return (string) apply_filters( 'codwarden_pro_url', 'https://checkout.freemius.com/plugin/46397/plan/81784/' );
+	}
+
+	/**
+	 * Pro features.
+	 *
+	 * @return array
+	 */
+	private static function pro_features() {
+		return array(
+			array(
+				'title' => __( 'Customer confirmation', 'codwarden' ),
+				'text'  => __( 'Right after the order the customer gets an email with a page to confirm or cancel. No SMS service needed.', 'codwarden' ),
+			),
+			array(
+				'title' => __( 'On hold until confirmed', 'codwarden' ),
+				'text'  => __( 'New cash on delivery orders wait On hold, so you only pack parcels people really want.', 'codwarden' ),
+			),
+			array(
+				'title' => __( 'Auto cancel', 'codwarden' ),
+				'text'  => __( 'Orders nobody confirms within the hours you choose are cancelled and the stock comes back.', 'codwarden' ),
+			),
+			array(
+				'title' => __( 'Order screen tools', 'codwarden' ),
+				'text'  => __( 'Mark confirmed after a phone call, send the link again, or ask on WhatsApp with a ready message.', 'codwarden' ),
+			),
+			array(
+				'title' => __( 'Report and CSV', 'codwarden' ),
+				'text'  => __( 'A 30 day report of confirmed, cancelled and refused orders, and a CSV export for your courier.', 'codwarden' ),
+			),
+			array(
+				'title' => __( 'Instant alerts', 'codwarden' ),
+				'text'  => __( 'Slack, Discord, Telegram or webhook messages when a customer confirms or cancels.', 'codwarden' ),
+			),
+		);
+	}
+
+	/**
+	 * Pro plans.
+	 *
+	 * @return array
+	 */
+	private static function pro_plans() {
+		return array(
+			1  => array(
+				'name'  => __( 'Single store', 'codwarden' ),
+				'for'   => __( 'For one shop', 'codwarden' ),
+				'price' => 49,
+			),
+			5  => array(
+				'name'  => __( '5 stores', 'codwarden' ),
+				'for'   => __( 'For growing brands', 'codwarden' ),
+				'price' => 189,
+			),
+			25 => array(
+				'name'  => __( '25 stores', 'codwarden' ),
+				'for'   => __( 'For agencies', 'codwarden' ),
+				'price' => 379,
+			),
+		);
+	}
+
+	/**
+	 * Pro tab.
+	 *
+	 * @return void
+	 */
+	private static function render_pro() {
+		$buy = self::pro_url();
 		?>
 		<section class="ow-sale">
 			<div class="ow-sale-main">
-				<h2><?php esc_html_e( 'CODWarden Pro', 'codwarden' ); ?></h2>
-				<p><?php esc_html_e( 'Customers confirm their cash on delivery order before you ship it, and orders nobody confirms cancel themselves.', 'codwarden' ); ?></p>
-				<ul class="ow-points">
-					<?php foreach ( $points as $point ) : ?>
-						<li><?php echo esc_html( $point ); ?></li>
+				<h2><?php esc_html_e( 'Ship only the orders people will pay for', 'codwarden' ); ?></h2>
+				<p><?php esc_html_e( 'CODWarden Pro asks every cash on delivery customer to confirm the order before you ship it. Orders nobody confirms cancel themselves, so you stop paying the courier for parcels that come back.', 'codwarden' ); ?></p>
+				<div class="cw-pro-grid">
+					<?php foreach ( self::pro_features() as $feature ) : ?>
+						<div class="cw-pro-card">
+							<h3><?php echo esc_html( $feature['title'] ); ?></h3>
+							<p><?php echo esc_html( $feature['text'] ); ?></p>
+						</div>
 					<?php endforeach; ?>
-				</ul>
+				</div>
 			</div>
 			<div class="ow-sale-aside">
 				<span class="ow-pro-badge"><?php esc_html_e( 'Pro', 'codwarden' ); ?></span>
 				<h3 style="margin-top:14px"><?php esc_html_e( 'A separate add-on', 'codwarden' ); ?></h3>
-				<p><?php esc_html_e( 'Everything you use today stays free, with no limits. Pro adds the features on the left.', 'codwarden' ); ?></p>
+				<p><?php esc_html_e( 'Everything you use today stays free, with no limits. Pro is installed next to it and adds the features on this page.', 'codwarden' ); ?></p>
 				<?php if ( '' === $buy ) : ?>
 					<p><strong><?php esc_html_e( 'Coming soon.', 'codwarden' ); ?></strong></p>
 				<?php else : ?>
-					<a class="button ow-btn-gold" href="<?php echo esc_url( $buy ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See plans', 'codwarden' ); ?></a>
+					<a class="button ow-btn-gold" href="#cw-plans"><?php esc_html_e( 'See plans', 'codwarden' ); ?></a>
 				<?php endif; ?>
 			</div>
 		</section>
+
+		<?php if ( '' !== $buy ) : ?>
+			<div id="cw-plans" class="ow-pricing">
+				<?php foreach ( self::pro_plans() as $sites => $plan ) : ?>
+					<div class="ow-plan<?php echo 5 === $sites ? ' is-featured' : ''; ?>">
+						<?php if ( 5 === $sites ) : ?>
+							<span class="ow-plan-flag"><?php esc_html_e( 'Best value', 'codwarden' ); ?></span>
+						<?php endif; ?>
+						<h3><?php echo esc_html( $plan['name'] ); ?></h3>
+						<p class="ow-plan-for"><?php echo esc_html( $plan['for'] ); ?></p>
+						<div class="ow-price"><strong><?php echo esc_html( '$' . $plan['price'] ); ?></strong><span><?php esc_html_e( '/ year', 'codwarden' ); ?></span></div>
+						<p class="ow-per">
+							<?php
+							/* translators: %s: price per store per year */
+							echo esc_html( 1 === $sites ? __( 'Everything in Pro', 'codwarden' ) : sprintf( __( 'Only $%s per store', 'codwarden' ), number_format_i18n( $plan['price'] / $sites, 2 ) ) );
+							?>
+						</p>
+						<ul class="ow-points">
+							<li><?php esc_html_e( 'Customer confirmation', 'codwarden' ); ?></li>
+							<li><?php esc_html_e( 'Auto cancel', 'codwarden' ); ?></li>
+							<li><?php esc_html_e( 'Report, CSV and alerts', 'codwarden' ); ?></li>
+							<li><?php echo esc_html( 1 === $sites ? __( 'Email support', 'codwarden' ) : __( 'Priority email support', 'codwarden' ) ); ?></li>
+						</ul>
+						<a class="button <?php echo 5 === $sites ? 'ow-btn-gold' : 'codwarden-btn'; ?>" href="<?php echo esc_url( trailingslashit( $buy ) . 'licenses/' . $sites . '/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Pro', 'codwarden' ); ?></a>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<p class="ow-guarantee"><?php esc_html_e( '14-day money back guarantee. Secure checkout by Freemius.', 'codwarden' ); ?></p>
+		<?php endif; ?>
 		<?php
 	}
 }

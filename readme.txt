@@ -4,7 +4,7 @@ Tags: cash on delivery, cod, fake orders, woocommerce, fraud
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,10 @@ CODWarden reads the visitor address from the server. Developers can change that 
 
 No.
 
+= Is there a Pro version? =
+
+Yes. CODWarden Pro is a separate add-on: customers confirm their cash on delivery order by email before you ship, orders nobody confirms cancel themselves, plus order screen tools, a 30 day report, CSV export and alerts. Everything in the free plugin stays free with no limits. See the Pro tab in CODWarden or https://wardenplugins.com/plugins/codwarden/
+
 == Screenshots ==
 
 1. Overview.
@@ -64,10 +68,16 @@ No.
 
 == Changelog ==
 
+= 1.0.1 =
+* New Pro page with plans and prices.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+New Pro page. No changes to how orders are checked.
 
 = 1.0.0 =
 First release.
