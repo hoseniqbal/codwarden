@@ -3,7 +3,7 @@
  * Plugin Name:       CODWarden: Stop Fake Cash on Delivery Orders for WooCommerce
  * Plugin URI:        https://wardenplugins.com/plugins/codwarden/
  * Description:       Stops fake and repeat-refused cash on delivery orders: phone checks, order limits, duplicate guard and a refuser list.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CODWARDEN_VERSION', '1.0.1' );
+define( 'CODWARDEN_VERSION', '1.0.2' );
 define( 'CODWARDEN_DB_VERSION', '1' );
 define( 'CODWARDEN_FILE', __FILE__ );
 define( 'CODWARDEN_PATH', plugin_dir_path( __FILE__ ) );
@@ -33,6 +33,7 @@ require_once CODWARDEN_PATH . 'includes/class-codwarden-phone.php';
 require_once CODWARDEN_PATH . 'includes/class-codwarden-store.php';
 require_once CODWARDEN_PATH . 'includes/class-codwarden-guard.php';
 require_once CODWARDEN_PATH . 'includes/class-codwarden-admin.php';
+require_once CODWARDEN_PATH . 'includes/class-codwarden-notices.php';
 require_once CODWARDEN_PATH . 'includes/class-codwarden-plugin.php';
 
 register_activation_hook( __FILE__, array( 'CODWarden_Plugin', 'activate' ) );

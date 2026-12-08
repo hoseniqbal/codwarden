@@ -34,6 +34,7 @@ class CODWarden_Plugin {
 		CODWarden_Guard::init();
 		if ( is_admin() ) {
 			CODWarden_Admin::init();
+			CODWarden_Notices::init();
 		}
 	}
 

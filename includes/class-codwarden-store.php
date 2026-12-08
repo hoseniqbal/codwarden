@@ -131,6 +131,31 @@ class CODWarden_Store {
 			),
 			array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
+		if ( 'stopped' === $event ) {
+			$seeded = is_array( get_option( 'codwarden_stats', null ) );
+			$stats  = self::lifetime();
+			if ( $seeded ) {
+				// When not seeded yet, lifetime() already counted this row.
+				$stats['stopped'] = (int) $stats['stopped'] + 1;
+				update_option( 'codwarden_stats', $stats, false );
+			}
+		}
+	}
+
+	/**
+	 * Lifetime counters. Survive the event log purge.
+	 *
+	 * @return array{stopped:int}
+	 */
+	public static function lifetime() {
+		$stats = get_option( 'codwarden_stats', null );
+		if ( ! is_array( $stats ) ) {
+			// First run after an update: start from what the log still holds.
+			$stats = array( 'stopped' => self::count_since( 'stopped', 24 * 3650 ) );
+			update_option( 'codwarden_stats', $stats, false );
+		}
+		$stats['stopped'] = isset( $stats['stopped'] ) ? (int) $stats['stopped'] : 0;
+		return $stats;
 	}
 
 	/**

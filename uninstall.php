@@ -21,4 +21,7 @@ foreach ( array( $wpdb->prefix . 'codwarden_phones', $wpdb->prefix . 'codwarden_
 }
 delete_option( 'codwarden_settings' );
 delete_option( 'codwarden_db_version' );
+delete_option( 'codwarden_stats' );
+delete_option( 'codwarden_review' );
+delete_option( 'codwarden_installed' );
 wp_clear_scheduled_hook( 'codwarden_daily' );
